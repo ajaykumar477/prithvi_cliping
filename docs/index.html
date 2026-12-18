@@ -79,7 +79,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <h1>Long video.<br><em>Big moments.</em></h1>
     <p class="sub">Paste a YouTube, Twitch or Kick link. Get captioned 9:16 clips in about two minutes. Hinglish captions, facecam layouts and live clipping included.</p>
     <div class="cta">
-      <a class="btn main" id="dl" href="https://github.com/ajayvermarohtak/prithvi_Clipping/releases/latest/download/prithvi_Clipping-Setup.bat">⬇ Download for Windows</a>
+      <a class="btn main" id="dl" href="https://raw.githubusercontent.com/ajaykumar477/prithvi_cliping/main/prithvi_cliping-Setup.bat">⬇ Download for Windows</a>
       <a class="btn ghost" href="#setup">Mac / Linux / AI-agent setup</a>
     </div>
     <div class="fine">One click: download, double-click, done. No account. Your videos never leave your computer.</div>
@@ -122,7 +122,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   </div>
 
   <div class="pane on" id="p-win">
-    <a class="btn main" href="https://github.com/ajayvermarohtak/prithvi_Clipping/releases/latest/download/prithvi_Clipping-Setup.bat">⬇ Download prithvi_Clipping-Setup.bat</a>
+    <a class="btn main" href="https://raw.githubusercontent.com/ajaykumar477/prithvi_cliping/main/prithvi_cliping-Setup.bat">⬇ Download prithvi_cliping-Setup.bat</a>
     <ol>
       <li>Open the downloaded file (double-click). If Windows asks "Windows protected your PC", press <b>More info → Run anyway</b>. The file is plain text and not code-signed; you can open it in Notepad first.</li>
       <li>It checks your PC and installs what is missing (Python, FFmpeg). Needs internet, about 3–8 minutes, no admin rights.</li>
@@ -136,7 +136,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <p>Don't want to read anything? Give this prompt to an AI agent that can run commands on your computer (Claude Code, OpenAI Codex, Google Antigravity, Cursor). It checks your PC, installs everything, opens the app and explains it to you in simple Hindi.</p>
     <button class="btn pink" id="copy-prompt">📋 Copy the setup prompt</button>
     <span id="copy-prompt-msg" style="margin-left:10px;color:var(--lime)"></span>
-    <p style="margin-top:14px"><a href="prithvi_Clipping-AGENT-SETUP-PROMPT.txt" target="_blank" rel="noopener">Open the prompt as a text file</a> · <a href="prithvi_Clipping-Guide-EN-HI.pdf" target="_blank" rel="noopener">Read the guide (PDF, English + हिंदी)</a></p>
+    <p style="margin-top:14px"><a href="prithvi_cliping-AGENT-SETUP-PROMPT.txt" target="_blank" rel="noopener">Open the prompt as a text file</a> · <a href="prithvi_cliping-Guide-EN-HI.pdf" target="_blank" rel="noopener">Read the guide (PDF, English + हिंदी)</a></p>
   </div>
 
   <div class="pane" id="p-mac">
@@ -157,7 +157,7 @@ cd prithvi_Clipping
 <section style="background:#100c1b"><div class="wrap">
   <h2>What it <em>looks like</em></h2>
   <p class="lead">One page. Paste, press, download.</p>
-  <img class="shot" src="prithvi_Clipping-ui.jpg" alt="prithvi_Clipping showing three finished clips">
+  <img class="shot" src="prithvi_cliping-ui.jpg" alt="prithvi_Clipping showing three finished clips">
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -183,7 +183,7 @@ cd prithvi_Clipping
   </div>
 </div></section>
 
-<footer><div class="wrap">Made by <b>Ajay verma</b> · MIT licence · <a href="https://github.com/ajayvermarohtak/prithvi_Clipping" target="_blank" rel="noopener">GitHub</a> · <a href="prithvi_Clipping-Guide-EN-HI.pdf" target="_blank" rel="noopener">Guide (PDF)</a></div></footer>
+<footer><div class="wrap">Made by <b>Ajay verma</b> · MIT licence · <a href="https://github.com/ajayvermarohtak/prithvi_Clipping" target="_blank" rel="noopener">GitHub</a> · <a href="prithvi_cliping-Guide-EN-HI.pdf" target="_blank" rel="noopener">Guide (PDF)</a></div></footer>
 
 <script>
 (function(){
@@ -200,7 +200,7 @@ cd prithvi_Clipping
   // copy the agent prompt (loaded from the same site so it always matches the repo)
   var cp=document.getElementById('copy-prompt'),msg=document.getElementById('copy-prompt-msg');
   if(cp)cp.onclick=function(){
-    fetch('prithvi_Clipping-AGENT-SETUP-PROMPT.txt').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    fetch('prithvi_cliping-AGENT-SETUP-PROMPT.txt').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
       return navigator.clipboard.writeText(t).then(function(){msg.textContent='Copied ✓ now paste it into your AI agent'});
     }).catch(function(){msg.textContent='Could not copy. Use "Open the prompt as a text file" below.';msg.style.color='#ffb86b'});
   };

@@ -31,6 +31,6 @@ __pycache__/
 !docs/*.md
 !install.ps1
 !install.sh
-!NeonClipping-Setup.bat
+!prithvi_cliping-Setup.bat
 !docs/.nojekyll
 !docs/*.mp4

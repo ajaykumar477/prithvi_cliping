@@ -34,7 +34,7 @@
 
 <div align="center">
 
-<img src="docs/neonclipping-ui.jpg" alt="prithvi_Clipping interface" width="92%"/>
+<img src="docs/prithvi_cliping-ui.jpg" alt="prithvi_Clipping interface" width="92%"/>
 
 </div>
 
@@ -61,17 +61,17 @@
 
 | Platform | Requirements | Launcher |
 |:---|:---|:---|
-| 🪟 **Windows** | 64-bit Windows, at least 6 GB free on the install drive | `NeonClipping-Setup.bat` or `run.ps1` |
+| 🪟 **Windows** | 64-bit Windows, at least 6 GB free on the install drive | `prithvi_cliping-Setup.bat` or `run.ps1` |
 | 🍎🐧 **macOS / Linux** | Python 3.10+, FFmpeg, Git, and the Python venv/pip components for your distro | `run.sh` or `install.sh` |
 
 ### 🪟 Windows
 
 #### Option 1 — Setup installer
 
-[![Download installer](https://img.shields.io/badge/DOWNLOAD-NeonClipping--Setup.bat-00B8E6?style=for-the-badge&labelColor=0a0e1a)](https://raw.githubusercontent.com/ajaykumar477/prithvi_cliping/main/NeonClipping-Setup.bat)
+[![Download installer](https://img.shields.io/badge/DOWNLOAD-prithvi__cliping--Setup.bat-00B8E6?style=for-the-badge&labelColor=0a0e1a)](https://raw.githubusercontent.com/ajaykumar477/prithvi_cliping/main/prithvi_cliping-Setup.bat)
 
 1. Use 64-bit Windows and make sure the install drive has at least 6 GB free.
-2. [Download `NeonClipping-Setup.bat`](https://raw.githubusercontent.com/ajaykumar477/prithvi_cliping/main/NeonClipping-Setup.bat).
+2. [Download `prithvi_cliping-Setup.bat`](https://raw.githubusercontent.com/ajaykumar477/prithvi_cliping/main/prithvi_cliping-Setup.bat).
 3. Double-click the downloaded `.bat` file and follow the prompts.
 4. The installer checks for Python and FFmpeg, installs them if needed, downloads the app, installs its Python packages, and creates a desktop shortcut.
 5. Optional prompts offer NVIDIA speech-recognition libraries and Ollama. You can answer no; the app can run without them.
@@ -293,9 +293,9 @@ node --check app.js
 
 | Resource | Link |
 |:---|:---|
-| 📘 English/Hindi user guide | [docs/NeonClipping-Guide-EN-HI.pdf](docs/NeonClipping-Guide-EN-HI.pdf) |
+| 📘 English/Hindi user guide | [docs/prithvi_cliping-Guide-EN-HI.pdf](docs/prithvi_cliping-Guide-EN-HI.pdf) |
 | 🧾 Development handoff | [docs/DEVELOPMENT-HANDOFF.md](docs/DEVELOPMENT-HANDOFF.md) |
-| 🤖 AI setup prompt | [docs/NEONCLIPPING-AGENT-SETUP-PROMPT.txt](docs/NEONCLIPPING-AGENT-SETUP-PROMPT.txt) |
+| 🤖 AI setup prompt | [docs/prithvi_cliping-AGENT-SETUP-PROMPT.txt](docs/prithvi_cliping-AGENT-SETUP-PROMPT.txt) |
 | 🎥 Demo video | [docs/demo.mp4](docs/demo.mp4) |
 
 ## ⚠️ Known Limits
