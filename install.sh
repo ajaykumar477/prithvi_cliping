@@ -4,7 +4,7 @@
 # Everything goes into ~/prithvi_Clipping. Delete that folder to uninstall.
 set -e
 DIR="${prithvi_Clipping_DIR:-$HOME/prithvi_Clipping}"
-ZIP="${prithvi_Clipping_ZIP:-https://github.com/ajayvermarohtak/prithvi_Clipping/archive/refs/heads/main.zip}"
+ZIP="${prithvi_Clipping_ZIP:-https://github.com/ajaykumar477/prithvi_cliping/archive/refs/heads/main.zip}"
 say() { printf '\n==> %s\n' "$1"; }
 need() { command -v "$1" >/dev/null 2>&1 || { echo "Missing: $1. $2"; MISSING=1; }; }
 
@@ -26,7 +26,7 @@ TMP="$(mktemp -d)"
 curl -fsSL "$ZIP" -o "$TMP/nc.zip"
 unzip -q "$TMP/nc.zip" -d "$TMP"
 mkdir -p "$DIR/app"
-cp -R "$TMP"/prithvi_Clipping-*/. "$DIR/app/"
+cp -R "$TMP"/prithvi_cliping-*/. "$DIR/app/"
 rm -rf "$TMP"
 
 say "Step 3/4 - Installing packages (3-6 minutes)"

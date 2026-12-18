@@ -1,264 +1,203 @@
 # prithvi_Clipping
 
-prithvi_Clipping is a local desktop-style web app that turns long YouTube, Twitch, Kick, or uploaded videos into vertical, captioned clips.
+prithvi_Clipping turns videos and live streams into vertical, captioned clips. It runs on your computer and opens in your web browser.
 
-The app runs in your browser while the Python server runs on your computer. Source videos, transcripts, feedback, and generated clips stay under the app's `data/` folder.
+![Demo](docs/demo.gif)
 
-![prithvi_Clipping interface](docs/prithvi_Clipping-ui.jpg)
+![prithvi_Clipping interface](docs/neonclipping-ui.jpg)
 
-## What it can do
+## Features
 
-- Import YouTube links, Twitch videos, Kick videos, and local MP4, WebM, MOV, or MKV files.
-- Detect candidate moments using speech, loudness, voice energy, scene cuts, motion, flash, and optional local AI scoring.
-- Generate 9:16 clips with burned-in captions and a selected video layout.
-- Choose clip length, count, transcription accuracy, language, layout, caption style, and face-camera area.
-- Edit saved clips: change layout, speaker size, caption words/style/position, and social handle.
-- Apply a layout or subtitle revision to one saved clip or all clips from one source video.
-- Download MP4, SRT, and caption metadata for exported clips.
-- Run live clipping for Twitch and YouTube Live streams using stream recording and chat activity.
-- Generate optional social metadata with a configured Gemini API key.
-- Learn from 1-to-5-star clip ratings stored locally.
+- Import YouTube, Twitch, and Kick videos, or upload MP4, WebM, MOV, or MKV files.
+- Find candidate moments using transcript, audio energy, motion, flashes, and scene cuts.
+- Choose clip count and duration, one of eleven layouts, and a caption style.
+- Create captions in English, Hindi, or Hinglish. Choose faster or more accurate transcription.
+- Edit saved clips, layouts, speaker/game areas, and subtitle words without repeating highlight discovery.
+- Clip live Twitch and YouTube streams using stream recording and chat activity.
+- Rate clips. Ratings and generated files are stored locally in the app's `data/` folder.
+- Optionally use Ollama for local AI titles and Gemini for social metadata.
 
-## Quick start on Windows
+## Install on Windows
 
-### Recommended: one-click setup
+### Option 1: Setup installer
 
+1. Use 64-bit Windows and make sure the install drive has at least 6 GB free.
+2. [Download `NeonClipping-Setup.bat`](https://raw.githubusercontent.com/ajaykumar477/prithvi_cliping/main/NeonClipping-Setup.bat).
+3. Double-click the downloaded `.bat` file and follow the prompts.
+4. The installer checks for Python and FFmpeg, installs them if needed, downloads the app, installs its Python packages, and creates a desktop shortcut.
+5. Optional prompts offer NVIDIA speech-recognition libraries and Ollama. You can answer no; the app can run without them.
+6. When setup finishes, open the desktop shortcut. The app opens at <http://127.0.0.1:8770>.
 
-Double-click the setup file. It can install Python and FFmpeg, create a private virtual environment, download the app, and add a desktop shortcut.
+The installer is a readable PowerShell script launcher. It installs to `%LOCALAPPDATA%\prithvi_Clipping` by default and does not require administrator access.
 
-The default installation directory is:
+### Option 2: Install from source
 
-```text
-%LOCALAPPDATA%\prithvi_Clipping
-```
-
-Open **prithvi_Clipping** from the desktop shortcut, or visit:
-
-```text
-http://127.0.0.1:8770
-```
-
-### Run from source
-
-Requirements:
-
-- Windows 10/11, macOS, or Linux
-- Python 3.10 or newer
-- FFmpeg and FFprobe available on `PATH`
-- A working internet connection for remote videos and model downloads
-
-```bash
-git clone https://github.com/ajayvermarohtak/prithvi_Clipping.git
-cd prithvi_Clipping
-```
-
-Windows:
+Install Git, Python 3.10 or newer, and FFmpeg (including `ffprobe`) first. Make sure `python`, `ffmpeg`, and `ffprobe` work in a new terminal:
 
 ```powershell
+python --version
+ffmpeg -version
+ffprobe -version
+```
+
+Then clone the repository and start the app:
+
+```powershell
+git clone https://github.com/ajaykumar477/prithvi_cliping.git
+cd prithvi_cliping
 .\run.ps1
 ```
 
-macOS/Linux:
+On the first run, `run.ps1` creates `.venv` and installs the packages from `requirements.txt`. Keep the terminal open while using the app. If PowerShell blocks the script, run:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1
+```
+
+Open <http://127.0.0.1:8770>. Press `Ctrl+C` in the terminal to stop the server.
+
+## Install on macOS or Linux
+
+Install Python 3.10 or newer, FFmpeg, Git, and the Python virtual-environment/pip components for your distribution. Confirm `python3`, `ffmpeg`, and `ffprobe` are available.
 
 ```bash
+git clone https://github.com/ajaykumar477/prithvi_cliping.git
+cd prithvi_cliping
 ./run.sh
 ```
 
-Both launchers create `.venv` and install `requirements.txt` when needed. Open <http://127.0.0.1:8770>.
+The launcher creates `.venv` and installs the Python dependencies if the environment does not exist. Keep the terminal open and visit <http://127.0.0.1:8770>. Stop the server with `Ctrl+C`.
 
-## First clip
+An alternative scripted installer is `./install.sh`. It installs the app under `~/prithvi_Clipping`, but it does not install system prerequisites for you. This installer has not been tested on a real Mac; the clone-and-run steps above are the recommended route.
 
-1. Paste a video URL or upload a local file.
-2. Choose a preset or draw the camera and game areas.
-3. Select the clip count and minimum/maximum duration.
-4. Choose a layout and caption style.
-5. Click **Make clips**.
-6. Preview the generated clips, rate them, edit them, or download the MP4.
+## Make your first clips
 
-prithvi_Clipping creates clips as background work. Do not close or restart the server while downloading, transcribing, rendering, or applying saved edits.
+1. Open the app at <http://127.0.0.1:8770>.
+2. Paste a video URL or upload a supported video file.
+3. Choose the clip count, minimum and maximum length, language, layout, and caption style.
+4. Set the face-camera/game areas if needed.
+5. Click **Make clips** and wait for the results.
+6. Preview, edit, rate, or download the clips.
 
-## Generation modes
+Generation, transcription, upload conversion, and exports run in the background. Do not stop or restart the app while a job is running.
 
-### Fast mode
+## Generation, captions, and AI
 
-Fast mode is intended for longer videos. It downloads audio first, analyzes the transcript and audio energy, and downloads only the selected video sections.
+### Fast and Deep modes
 
-For videos with YouTube-provided timed captions, prithvi_Clipping can reuse those captions and avoid speech-model transcription for the initial clip discovery.
+- **Fast** is intended for long videos. It analyzes audio and captions first, then downloads only selected video sections when possible. YouTube timed captions can avoid speech-model transcription during initial discovery.
+- **Deep** downloads the full source and performs additional visual analysis. It is slower and uses more bandwidth and disk space.
 
-### Deep mode
+### Transcription
 
-Deep mode downloads the source video and analyzes more candidates with additional visual motion and cut-density signals. It is slower and uses substantially more bandwidth and disk space.
-
-## Transcription and AI
-
-The app supports:
-
-- Hinglish: Hindi speech rendered in Latin letters
-- Hindi
-- English
-- Automatic language selection
-
-Transcription options include:
-
-| Mode | Model behavior |
-|---|---|
-| Fast | Faster, smaller Whisper model |
-| Accurate | Whisper large-v3-turbo; default |
-| Best Hindi | Large-v3-style model for demanding Hindi transcription; slower |
-
-Without YouTube timed captions, candidate moments require local Whisper transcription and can be slower on CPU-only systems.
+The app supports automatic language selection, English, Hindi, and Hinglish (Hindi written in Latin letters). Caption accuracy options are Fast, Accurate, and Best Hindi. Videos without usable YouTube captions need local Whisper transcription; CPU-only transcription can be slow.
 
 ### Optional Ollama
 
-Ollama can improve titles, hooks, and transcript-based clip scores.
+Ollama provides local transcript-based titles, hooks, and scoring. Install Ollama, then download the recommended model:
 
 ```bash
 ollama pull llama3.2:3b
 ```
 
-If Ollama is unavailable or returns a non-quoted result, the app uses its local fallback to select a short spoken line.
+The app still works without Ollama; it uses non-LLM scoring and fallback text.
 
 ### Optional Gemini social metadata
 
-Set a Gemini API key before starting the app:
+Social metadata generation requires a Google Gemini API key. Set `GEMINI_API_KEY` or `GOOGLE_API_KEY` in the environment or project `.env` file. When you request this feature, transcript text is sent to Google's Gemini service. It is optional and is not required for clip generation.
 
-```powershell
-$env:GEMINI_API_KEY="your-api-key"
-python app.py
-```
+## GPU and configuration
 
-You can alternatively use `GOOGLE_API_KEY`. Gemini is used only for optional social metadata generation.
-
-## GPU acceleration
-
-NVIDIA GPUs are optional. Export falls back from NVENC to CPU encoding with `libx264`.
-
-To enable NVIDIA libraries for faster local speech recognition on Windows:
+NVIDIA GPU support is optional. Video export tries NVENC and falls back to CPU encoding. To install NVIDIA libraries for faster local transcription on a supported Windows NVIDIA setup:
 
 ```powershell
 .venv\Scripts\python.exe -m pip install nvidia-cublas-cu12 "nvidia-cudnn-cu12==9.*"
 ```
 
-Set `prithvi_Clipping_CPU=1` to prefer CPU-only Whisper execution. Set `prithvi_Clipping_PORT=9000` to run on another local port.
+To force CPU transcription, set `prithvi_Clipping_CPU=1`. To change the server port, set `prithvi_Clipping_PORT=9000` before starting the app, then open that port in your browser.
 
-## Live clipping
-
-The Live Clipping panel accepts a Twitch channel or YouTube Live URL. It records with Streamlink and, for Twitch, reads anonymous chat messages through IRC. YouTube Live chat uses `pytchat`.
-
-Automatic cuts use chat-message bursts relative to a recent baseline. A clip can also be created on demand with **Clip the last 30 seconds**.
-
-Live clipping is for streams that are currently live. Finished VODs and streams should be processed with **Make clips**.
-
-## Editing saved clips
-
-Open a clip in **My clips**, then choose **Edit clip**.
-
-The editor can change:
-
-- One of eleven native layouts
-- Speaker and gameplay areas
-- Speaker size and position
-- Caption style and position
-- Editable subtitle words
-- Social handle and placement
-
-Use **Apply to this clip** for only the open export, or **Apply to this video's clips** for saved clips from the same source URL.
-
-Saved-edit updates reuse the source, exact timestamps, and per-clip transcript. They do not repeat downloading, highlight discovery, or speech recognition.
-
-## Local storage
-
-prithvi_Clipping stores files in `data/`:
-
-| Path or pattern | Purpose |
-|---|---|
-| `data/*.mp4` | Source and exported videos |
-| `data/*.srt` | Subtitle exports |
-| `data/*.ass` | Burned-in subtitle timing |
-| `data/*.json` | Clip metadata and saved settings |
-| `data/feedback.jsonl` | Local 1-to-5-star ratings and learned preferences |
-
-Keep the original source files in `data/` when revising or re-exporting clips.
-
-The FastAPI server binds to `127.0.0.1`, not `0.0.0.0`. It is intended for local use.
-
-## Configuration
-
-Create a `.env` file in the project root if you need persistent environment settings:
+For persistent settings, create a `.env` file in the project root:
 
 ```dotenv
 prithvi_Clipping_PORT=8770
 prithvi_Clipping_CPU=0
-GEMINI_API_KEY=your-api-key
+GEMINI_API_KEY=your-gemini-api-key
 GEMINI_MODEL=gemini-3.8-flash
 ```
 
-The app also accepts shell environment variables. No environment key or API key is printed or intentionally uploaded by the app.
+Do not share or commit your `.env` file. It is excluded by `.gitignore`.
 
-## Project structure
+## Live clipping
 
-| File | Responsibility |
+The Live Clipping panel supports live Twitch channels and YouTube Live URLs. It records the stream and can create clips around chat-message spikes. You can also request a clip of the most recent 30 seconds. Live chat and stream availability depend on the platform and network.
+
+Finished videos and VODs should be processed with **Make clips** instead.
+
+## Edit saved clips
+
+Open a saved clip in **My clips**, then select **Edit clip**. Change its layout, speaker/game areas, speaker size, captions, caption style/position, or social handle. Apply changes to one clip or saved clips from the same source video.
+
+Saved edits reuse the source, clip timestamps, and saved transcript. They do not repeat video downloading, highlight discovery, or speech recognition. Keep the original sources in `data/` to edit or export them again.
+
+## Files and privacy
+
+Generated clips, downloaded/uploaded sources, metadata, subtitles, and rating feedback are stored in the project's `data/` folder. The server binds to `127.0.0.1` and is intended for local use. Remote video URLs still require an internet connection; optional Gemini metadata generation sends transcript text to Google's service.
+
+| Location | Contents |
 |---|---|
-| `app.py` | FastAPI server, generation/export endpoints, library, live-session routes |
-| `standalone.py` | Browser source/import setup |
-| `smart.py` | Transcript-aware candidate discovery and local AI scoring |
-| `highlights.py` | Audio and visual highlight signals |
-| `action.py` | Low-resolution motion, flash, and cut analysis |
-| `captions.py` | Faster-Whisper transcription and ASS/SRT export |
-| `captions_yt.py` | YouTube timed-caption extraction |
-| `layouts.py` | Eleven layouts and shared preview/export geometry |
-| `reedit.py` | Saved clip update logic and batch metadata |
-| `live_session.py` | Stream recording and chat-spike detection |
-| `live/live_clip.py` | Command-line live-clipping entry point |
-| `app.js` | Browser UI and polling |
-| `index.html` | Main web interface |
-| `style.css` | Interface styling |
+| `data/*.mp4` | Source and exported videos |
+| `data/*.json` | Clip metadata and saved settings |
+| `data/*.srt`, `data/*.ass` | Subtitle files |
+| `data/feedback.jsonl` | Local clip ratings |
 
-## Tests
+## Troubleshooting
 
-Run Python tests:
+- **`ffmpeg` or `ffprobe` not found:** install FFmpeg and add its `bin` folder to `PATH`, then open a new terminal.
+- **PowerShell refuses to run `run.ps1`:** use the `-ExecutionPolicy Bypass` command in the Windows source-install steps.
+- **Port 8770 is already in use:** set `prithvi_Clipping_PORT` to a free port, restart, and open `http://127.0.0.1:<port>`.
+- **Slow transcription:** CPU transcription is slower. NVIDIA libraries can accelerate supported NVIDIA setups.
+- **Captions are imperfect:** YouTube auto-captions and local speech recognition can both make mistakes; review subtitles before publishing.
+
+## Development
+
+Run the Python tests:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Check the browser script:
+Check the browser JavaScript:
 
 ```bash
 node --check app.js
 ```
 
-Windows PowerShell:
-
-```powershell
-python -m unittest discover -s tests -v
-node --check app.js
-```
-
-## Limits
-
-- Highlight and viral-score ranking is heuristic. It does not guarantee engagement or identify every important moment.
-- Motion and flash analysis examines reduced-resolution frames; it can miss or misclassify action.
-- The local language model reads transcripts, not the video screen.
-- Automatic captions depend on source audio quality and may be inaccurate.
-- Deep mode is slower because it downloads and analyzes the source video.
-- Speaker presets do not detect faces. Set the correct corner or draw the camera area manually.
-- Live chat and stream availability depend on Twitch/YouTube behavior and network access.
-- Saved revisions create new exports; source files should be kept available in `data/`.
+| File | Purpose |
+|---|---|
+| `app.py` | Local FastAPI server, generation, export, and library |
+| `smart.py`, `highlights.py`, `action.py` | Candidate discovery and scoring |
+| `captions.py`, `captions_yt.py` | Local transcription and YouTube captions |
+| `layouts.py`, `reedit.py` | Layouts and saved clip editing |
+| `live_session.py`, `live/live_clip.py` | Live stream clipping |
+| `app.js`, `index.html`, `style.css` | Browser interface |
 
 ## Documentation
 
-- [English/Hindi guide](docs/prithvi_Clipping-Guide-EN-HI.pdf)
+- [English/Hindi user guide](docs/NeonClipping-Guide-EN-HI.pdf)
 - [Development handoff](docs/DEVELOPMENT-HANDOFF.md)
-- [AI agent setup prompt](docs/prithvi_Clipping-AGENT-SETUP-PROMPT.txt)
-- [Project website](https://ajayvermarohtak.github.io/prithvi_Clipping/)
+- [AI setup prompt](docs/NEONCLIPPING-AGENT-SETUP-PROMPT.txt)
+- [Demo video](docs/demo.mp4)
 
-## Credits
+## Limits
 
-prithvi_Clipping uses or references open-source components including FastAPI, Uvicorn, yt-dlp, FFmpeg, faster-whisper, OpenCV, Streamlink, pytchat, and Ollama.
+- Highlight ranking is heuristic, not a guarantee of virality.
+- Motion and flash analysis can miss or misclassify action.
+- The local language model reads transcript text; it does not understand the video image.
+- Speaker presets are starting points, not face detection; adjust the camera area yourself.
+- Deep mode analyzes more video and can take longer.
 
-Created by [Ajay Verma](https://www.instagram.com/ajayvermarohtak/) and maintained for free/local use.
+## Credits and license
 
-## License
+Built with FastAPI, Uvicorn, yt-dlp, FFmpeg, faster-whisper, OpenCV, Streamlink, pytchat, and optional Ollama.
 
-MIT. See [LICENSE](LICENSE).
+Created by [Ajay Verma](https://www.instagram.com/ajayvermarohtak/). Licensed under MIT; see [LICENSE](LICENSE).
