@@ -32,15 +32,7 @@ The installer is a readable PowerShell script launcher. It installs to `%LOCALAP
 
 ### Option 2: Install from source
 
-Install Git, Python 3.10 or newer, and FFmpeg (including `ffprobe`) first. Make sure `python`, `ffmpeg`, and `ffprobe` work in a new terminal:
-
-```powershell
-python --version
-ffmpeg -version
-ffprobe -version
-```
-
-Then clone the repository and start the app:
+Install Git, then clone the repository and start the app:
 
 ```powershell
 git clone https://github.com/ajaykumar477/prithvi_cliping.git
@@ -48,7 +40,7 @@ cd prithvi_cliping
 .\run.ps1
 ```
 
-On the first run, `run.ps1` creates `.venv` and installs the packages from `requirements.txt`. Keep the terminal open while using the app. If PowerShell blocks the script, run:
+On the first run, `run.ps1` automatically installs Python 3.12 if needed, downloads a portable FFmpeg/FFprobe copy if they are missing, creates `.venv`, and installs the packages from `requirements.txt`. No separate Python or FFmpeg download is required. Internet access is needed for this first-time setup. Keep the terminal open while using the app. If PowerShell blocks the script, run:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1
