@@ -3,6 +3,8 @@
 !.env.example
 .env
 !.gitignore
+!Dockerfile
+!.dockerignore
 !LICENSE
 !README.md
 !requirements.txt
@@ -34,3 +36,5 @@ __pycache__/
 !prithvi_cliping-Setup.bat
 !docs/.nojekyll
 !docs/*.mp4
+!deploy/
+!deploy/*.yml

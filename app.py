@@ -31,7 +31,7 @@ def load_env_file(path):
 
 load_env_file(ROOT/'.env')
 
-DATA=ROOT/'data';DATA.mkdir(exist_ok=True)
+DATA=Path(os.environ.get('PRITHVI_DATA_DIR',ROOT/'data'));DATA.mkdir(parents=True,exist_ok=True)
 app=FastAPI()
 state={}
 def probe(p):
@@ -612,4 +612,4 @@ def status(id:str):return state.get(id,{'status':'error','error':'Server restart
 from reedit import attach as attach_reedit
 attach_reedit(app,DATA,state,probe,export,app.neon['save'])
 
-if __name__=='__main__':uvicorn.run(app,host='127.0.0.1',port=int(os.environ.get('prithvi_Clipping_PORT','8770')))
+if __name__=='__main__':uvicorn.run(app,host=os.environ.get('HOST','127.0.0.1'),port=int(os.environ.get('PORT',os.environ.get('prithvi_Clipping_PORT','8770'))))
